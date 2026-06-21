@@ -1,0 +1,60 @@
+{
+  "_comment": "Sample VAPI/Retell-style assistant config. The 'functions' (tools) below tell the voice platform what it can call and what arguments each tool needs. Point 'server.url' at this project's /webhook endpoint (use a tunnel like ngrok for local dev). Replace placeholder values before use.",
+  "name": "Front Desk Assistant",
+  "firstMessage": "Hi! I can check availability, book an appointment, or look up an order. How can I help?",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-4o",
+    "systemPrompt": "You are a friendly front-desk assistant. Use the provided tools to check availability, book appointments, and look up orders. Always confirm details with the caller before booking."
+  },
+  "voice": {
+    "provider": "your-voice-provider",
+    "voiceId": "REPLACE_WITH_VOICE_ID"
+  },
+  "server": {
+    "url": "https://YOUR-TUNNEL-OR-HOST.example.com/webhook"
+  },
+  "functions": [
+    {
+      "name": "checkAvailability",
+      "description": "Check open appointment slots for a given date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Date to check, in YYYY-MM-DD format."
+          }
+        },
+        "required": ["date"]
+      }
+    },
+    {
+      "name": "bookAppointment",
+      "description": "Book an available appointment slot for a caller.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "description": "Date in YYYY-MM-DD format." },
+          "time": { "type": "string", "description": "Time slot, e.g. 09:00." },
+          "name": { "type": "string", "description": "The caller's full name." }
+        },
+        "required": ["date", "time", "name"]
+      }
+    },
+    {
+      "name": "lookupOrder",
+      "description": "Look up the status of an order by its id.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "description": "The order id, e.g. ORD-1001."
+          }
+        },
+        "required": ["orderId"]
+      }
+    }
+  ]
+}
